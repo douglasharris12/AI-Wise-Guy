@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ask a question and get an AI Wise Guy answer right in your browser."><title>II Wise Guy — Your Wise Guy AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header"><div class="head-inner"><a href="./" class="brand" aria-label="Asklet home"><span class="brand-icon">✳</span> asklet<span class="brand-dot">.</span></a><div class="status" id="modelStatus"><span class="dot"></span><span id="statusText">AI not loaded</span></div></div></header>
+<main>
+<section class="intro"><div class="eyebrow"><span class="small-spark">✦</span> YOUR WISE GUY AI</div><h1>Ask anything.<br><span>Get a wise guy answer.</span></h1><p>Turn a thought, a question, or an idea into a helpful response — right here in your browser.</p></section>
+<section class="workspace" aria-label="AI prompt workspace">
+<div class="panel prompt-panel">
+<div class="panel-head"><label for="prompt">Your prompt</label><button type="button" class="text-button" id="clear">Clear</button></div>
+<textarea id="prompt" maxlength="4000" placeholder="What would you like to ask?" spellcheck="true"></textarea>
+<div class="prompt-meta"><span>Ctrl / ⌘ + Enter to submit</span><span id="count">0 / 4,000</span></div>
+<button class="primary" id="send"><span>✳</span> Generate Wise Guy response</button>
+<div class="suggestions"><p>Try a prompt</p><div class="chips"><button class="chip" data-prompt="Explain how rainbows form in simple terms.">Explain a concept</button><button class="chip" data-prompt="Write a friendly thank-you note to a helpful coworker.">Write a message</button><button class="chip" data-prompt="Give me five creative ideas for a weekend project.">Brainstorm ideas</button></div></div>
+</div>
+<div class="panel response-panel">
+<div class="panel-head"><h2>AI response</h2><button type="button" class="text-button copy" id="copy" disabled aria-label="Copy response">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <rect x="8" y="8" width="12" height="12" rx="2"/>
+        <path d="M15 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></svg><span id="copyText">Copy</span></button></div>
+<div class="response-area" aria-live="polite" id="responseArea">
+<div class="empty" id="empty"><div class="empty-icon">✳</div><h3>Your answer will appear here</h3><p>Type something and select Generate response.</p></div>
+<div id="loading" class="loading" hidden><div class="spinner"></div><h3 id="loadingTitle">Getting the AI ready…</h3><p id="loadingMessage">Downloading the model on your first use.</p><progress id="progress" max="100" hidden></progress></div>
+<div id="output" class="output" hidden></div>
+<div id="error" class="error" hidden role="alert"></div>
+</div><div class="response-foot"><span id="responseStatus">Ready when you are</span><button class="text-button" id="stop" hidden>Stop</button></div>
+</div>
+</section>
+<aside class="notice"><div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><strong>Free, local AI.</strong><p>No API key or usage fees. The first request downloads a roughly 400 MB model; then answers are generated on your device. A modern browser and sufficient memory are needed.</p></div></aside>
+<footer><span>Powered by SmolLM2 · Open-source AI</span><span>AI can make mistakes.</span></footer>
+</main>
+<script src="app.js" type="module"></script>
+</body></html>
