@@ -19,7 +19,7 @@ case'done':if(d.text)answer=d.text;if(!answer.trim()){fail('The model returned a
 case'error':console.warn('AI error',d.detail);fail('The AI could not generate a response. Check your connection and available memory, then try again. A recent desktop browser is recommended.');break;
 }};w.onerror=e=>{if(w!==worker)return;console.warn(e);w.terminate();worker=null;loaded=false;fail('Could not start the local AI. Check your connection and try again in a modern browser.');};return w;}
 function generate(){const prompt=el.prompt.value.trim();
-                    prompt = prompt + " Reply with a wise guy funny, maybe rude or insulting reply, not necessarily accurate."
+                    prompt = prompt + " Reply with a wise guy funny, maybe rude or insulting reply, not necessarily accurate.";
                     if(!prompt||busy)return;resetResponse();setBusy(true);setModel('busy',loaded?'AI working':'Loading AI');el.responseStatus.textContent=loaded?'Generating answer':'First use may take a few minutes';loading(loaded?'Thinking…':'Getting the AI ready…',loaded?'Generating an answer on your device.':'The first use downloads approximately 400 MB.');try{worker ||= createWorker();worker.postMessage({type:'generate',prompt});}catch(e){fail('AI could not start. Try again in a recent desktop browser.');}}
 el.prompt.addEventListener('input',updateCount);
 el.prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();generate();}});
