@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
-const el={prompt:$('prompt'),count:$('count'),send:$('send'),clear:$('clear'),copy:$('copy'),copyText:$('copyText'),stop:$('stop'),empty:$('empty'),loading:$('loading'),loadingTitle:$('loadingTitle'),loadingMessage:$('loadingMessage'),progress:$('progress'),output:$('output'),error:$('error'),modelStatus:$('modelStatus'),statusText:$('statusText'),responseStatus:$('responseStatus')};
-let worker=null, busy=false, loaded=false, answer='';
+const count:$('count'),send:$('send'),clear:$('clear'),copy:$('copy'),copyText:$('copyText'),stop:$('stop'),empty:$('empty'),loading:$('loading'),loadingTitle:$('loadingTitle'),loadingMessage:$('loadingMessage'),progress:$('progress'),output:$('output'),error:$('error'),modelStatus:$('modelStatus'),statusText:$('statusText'),responseStatus:$('responseStatus')};
+let el={prompt:$('prompt'), worker=null, busy=false, loaded=false, answer='';
 function updateCount(){el.count.textContent=el.prompt.value.length.toLocaleString()+' / 4,000';if(!busy)el.send.disabled=!el.prompt.value.trim();}
 function setModel(state,text){el.modelStatus.dataset.state=state;el.statusText.textContent=text;}
 function show(which){for(const id of ['empty','loading','output','error'])el[id].hidden=id!==which;}
